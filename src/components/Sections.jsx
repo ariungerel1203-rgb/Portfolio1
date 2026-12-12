@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react'
 import { Award, BarChart3, Briefcase, Check, ChevronDown, Copy, GraduationCap, Handshake, HeartHandshake, Mail, MapPin, Truck } from 'lucide-react'
 import { EMAIL } from '../content'
 import { Reveal, SectionTitle, SpotlightCard } from './ui'
+import ContactForm from './ContactForm'
 
 const wrap = 'mx-auto max-w-6xl px-4 sm:px-6'
 const ease = [0.22, 1, 0.36, 1]
@@ -249,7 +250,7 @@ export function Skills({ t }) {
   )
 }
 
-export function Contact({ t }) {
+export function Contact({ t, lang }) {
   const c = t.contact
   const [copied, setCopied] = useState(false)
   const copy = async () => {
@@ -263,12 +264,14 @@ export function Contact({ t }) {
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-zinc-900 px-6 py-16 text-white sm:px-14 sm:py-24 dark:bg-white/[0.04] dark:ring-1 dark:ring-white/10">
           <div aria-hidden className="absolute -top-32 -right-32 -z-10 size-[28rem] rounded-full bg-gradient-to-br from-violet-600/60 to-pink-500/50 blur-3xl animate-float" />
           <div aria-hidden className="absolute -bottom-40 -left-20 -z-10 size-[22rem] rounded-full bg-amber-400/20 blur-3xl" />
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+          <div>
           <p className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-400"><Mail size={15} />{c.eyebrow}</p>
-          <h2 className="max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+          <h2 className="max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
             {c.title[0]} <span className="font-serif font-normal italic grad-text">{c.title[1]}</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg text-pretty text-zinc-400">{c.text}</p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a href={`mailto:${EMAIL}`} className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-7 font-medium text-zinc-900 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-pink-500/30">
               <Mail size={18} />{c.send}
             </a>
@@ -280,6 +283,9 @@ export function Contact({ t }) {
                 </motion.span>
               </AnimatePresence>
             </button>
+          </div>
+          </div>
+          <ContactForm lang={lang} />
           </div>
         </div>
       </Reveal>

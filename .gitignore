@@ -5,3 +5,6 @@ dist
 
 .vercel
 .env*
+
+# secrets
+Pass.txt

@@ -56,7 +56,7 @@ export default function App() {
           <Work t={t} lang={lang} />
           <Education t={t} />
           <Skills t={t} />
-          <Contact t={t} />
+          <Contact t={t} lang={lang} />
         </main>
         <AnimatePresence>
           {showTop && (
